@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Mininet
+mininet-source/
+
+# Backup
+*_backup.py
+topology_backup.py
+
+# Logs
+*.log
+
+# Local environment
+venv/
+.venv/

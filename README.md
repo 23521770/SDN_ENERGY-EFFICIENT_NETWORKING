@@ -22,6 +22,7 @@ SDN_ENERGY-EFFICIENT_NETWORKING/
 │
 ├── controller/
 │   ├── __init__.py
+│   ├── dashboard.py      
 │   ├── network_graph.py
 │   ├── topology_discovery.py
 │   ├── host_discovery.py
@@ -71,6 +72,13 @@ Chịu trách nhiệm tạo môi trường mạng Mininet, bao gồm:
 Topology Diamond được sử dụng trong các thí nghiệm ban đầu. Kiến trúc controller hướng tới khả năng hoạt động trên nhiều topology khác nhau như Linear, Ring và Mesh.
 
 ### 3.2. `controller/` — Điều khiển mạng SDN
+
+**`dashboard.py` — Web Dashboard Monitoring**
+
+Giao diện trực quan chạy tại `localhost:5000` giúp theo dõi hệ thống mạng SDN theo thời gian thực:
+- **Trạng thái Liên kết (Links):** Hiển thị trạng thái kết nối (`ACTIVE` hoặc `SLEEP (IDLE)`) kèm theo mức tiêu thụ công suất tương ứng ($P$) của từng liên kết.
+- **Biểu đồ Throughput (Mbps):** Theo dõi lưu lượng băng thông thời gian thực trên các tuyến (`s1-s2`, `s1-s3`, `s2-s4`, `s3-s4`).
+- **Sự kiện Định tuyến Gần nhất:** Ghi nhận lịch sử các sự kiện tự động chuyển tuyến (`REROUTE`) dựa trên tải mạng từ Ryu Controller và file log thực tế.
 
 **`network_graph.py` — Network Graph**
 
@@ -323,6 +331,21 @@ Xem Flow Table:
 
 ```bash
 sudo ovs-ofctl -O OpenFlow13 dump-flows s1
+```
+
+### Bước 6: Khởi động Web Dashboard
+
+Mở một Terminal mới để chạy giao diện giám sát trực quan:
+```bash
+cd ~/SDN_ENERGY-EFFICIENT_NETWORKING
+
+python3 controller/dashboard.py
+```
+
+Sau đó, mở trình duyệt web và truy cập vào địa chỉ:
+
+```plaintext
+http://localhost:5000
 ```
 
 ## 6. Trạng thái triển khai

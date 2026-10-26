@@ -1,3 +1,5 @@
+from controller.config import LINK_CAPACITY_MBPS, MONITOR_INTERVAL
+from controller.metrics import CounterRates
 
 # controller/traffic_monitor.py
 
@@ -29,11 +31,12 @@ class TrafficMonitor(app_manager.RyuApp):
 
         self.datapaths = {}
         self.previous_stats = {}
-        self.monitor_interval = 5
+        self.monitor_interval = MONITOR_INTERVAL
+        self.rates = CounterRates()
 
         self.threshold = TrafficThreshold(
-            capacity_mbps=10.0,
-            window_size=3
+            capacity_mbps=LINK_CAPACITY_MBPS,
+            window_size=1
         )
 
         result_dir = os.path.join(
@@ -103,6 +106,9 @@ class TrafficMonitor(app_manager.RyuApp):
                 if key[0] == dpid:
                     del self.previous_stats[key]
 
+            for key in list(self.rates.previous):
+                if key[0] == dpid:
+                    self.rates.previous.pop(key, None)
             self.threshold.remove_switch(
                 "s{}".format(dpid)
             )
@@ -164,40 +170,12 @@ class TrafficMonitor(app_manager.RyuApp):
             rx_bytes = stat.rx_bytes
             tx_bytes = stat.tx_bytes
 
-            previous = self.previous_stats.get(key)
-
-            # Save latest counter sample
-            self.previous_stats[key] = {
-                "timestamp": now,
-                "rx_bytes": rx_bytes,
-                "tx_bytes": tx_bytes
-            }
-
-            # First sample cannot produce a rate
-            if previous is None:
+            rate = self.rates.update(key, time.monotonic(), rx_bytes, tx_bytes)
+            if rate is None:
+                self.threshold.states.pop((switch, port), None)
+                self.threshold.low_counts.pop((switch, port), None)
                 continue
-
-            interval = now - previous["timestamp"]
-            delta_rx = rx_bytes - previous["rx_bytes"]
-            delta_tx = tx_bytes - previous["tx_bytes"]
-
-            # Ignore reset counters or invalid time
-            if (
-                interval <= 0
-                or delta_rx < 0
-                or delta_tx < 0
-            ):
-                continue
-
-            rx_mbps = (
-                delta_rx * 8.0 /
-                interval / 1000000.0
-            )
-
-            tx_mbps = (
-                delta_tx * 8.0 /
-                interval / 1000000.0
-            )
+            rx_mbps, tx_mbps = rate
 
             total_mbps = rx_mbps + tx_mbps
 

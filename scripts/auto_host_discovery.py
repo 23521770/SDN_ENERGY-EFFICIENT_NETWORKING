@@ -14,6 +14,7 @@ def discover_hosts(net, delay=3):
     ARP replies are not required for discovery.
     """
 
+    time.sleep(delay)
     hosts = net.hosts
 
     print("*** Automatic Host Discovery started")
@@ -27,7 +28,7 @@ def discover_hosts(net, delay=3):
         # Use an address in the host's subnet that is
         # different from its own address.
         interface = ipaddress.ip_interface(
-            host.defaultIntf().params["ip"]
+            "{}/{}".format(host.IP(), host.defaultIntf().prefixLen)
         )
 
         target_ip = None

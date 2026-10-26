@@ -6,9 +6,11 @@ from mininet.node import RemoteController, OVSSwitch
 from mininet.link import TCLink
 from mininet.cli import CLI
 from mininet.log import setLogLevel, info
+from scripts.auto_host_discovery import discover_hosts
+from controller.config import LINK_CAPACITY_MBPS, DIAMOND_LINKS, OPENFLOW_PORT
 
 
-def create_network():
+def build_network():
     net = Mininet(
         controller=None,
         switch=OVSSwitch,
@@ -21,7 +23,7 @@ def create_network():
         'c0',
         controller=RemoteController,
         ip='127.0.0.1',
-        port=6653
+        port=OPENFLOW_PORT
     )
 
     # 4 OpenFlow switches
@@ -44,35 +46,46 @@ def create_network():
 
     # Gắn host vào switch
     for i in range(1, 5):
-        net.addLink(hosts[i], switches[i])
+        net.addLink(hosts[i], switches[i], port1=0, port2=1)
 
     # Topology dạng diamond, có 2 đường thay thế
-    links = [
-        (1, 2),
-        (2, 4),
-        (1, 3),
-        (3, 4)
-    ]
+    links = DIAMOND_LINKS
 
-    for src, dst in links:
+    for src, dst, src_port, dst_port in links:
         net.addLink(
             switches[src],
             switches[dst],
-            bw=10,
+            port1=src_port,
+            port2=dst_port,
+            bw=LINK_CAPACITY_MBPS,
             delay='5ms'
         )
 
-    info("*** Starting network\n")
+    return net
+
+
+def start_network(net):
     net.start()
+    if not net.waitConnected(timeout=15):
+        raise RuntimeError("Switches did not connect to the controller")
+    discover_hosts(net, delay=5)
+    # Retry while controller recovery and first host discovery finish.
+    import time
+    for _ in range(6):
+        if net.pingAll(timeout='2') == 0:
+            return
+        time.sleep(2)
+    raise RuntimeError("Initial pingall failed; inspect the controller log")
 
-    info("*** Network ready\n")
-    info("*** Type 'pingall' to test connectivity\n")
 
-    CLI(net)
-
-    info("*** Stopping network\n")
-    net.stop()
-
+def create_network():
+    net = build_network()
+    try:
+        start_network(net)
+        info("*** Network ready; initial pingall passed\n")
+        CLI(net)
+    finally:
+        net.stop()
 
 
 if __name__ == '__main__':

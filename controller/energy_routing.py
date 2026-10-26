@@ -40,7 +40,7 @@ class EnergyRouting(DynamicRouting):
         self.optimized = self.mode == 'energy' and cfg.ENABLE_ENERGY_ROUTING
         self.output = Path(os.environ.get('SDN_RESULTS_DIR', 'results/live'))
         self.output.mkdir(parents=True, exist_ok=True)
-        self.events = []
+        self.event_history = []
         self.meter = EnergyMeter()
         self.lock = hub.Semaphore(1)
         self.session = str(time.time_ns())
@@ -183,8 +183,8 @@ class EnergyRouting(DynamicRouting):
 
     def event(self, reason, **values):
         item = dict(timestamp=time.time(), reason=reason, **values)
-        self.events.append(item)
-        self.events = self.events[-50:]
+        self.event_history.append(item)
+        self.event_history = self.event_history[-50:]
         with (self.output / 'events.jsonl').open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(item) + '\n')
 
@@ -458,7 +458,7 @@ class EnergyRouting(DynamicRouting):
         snapshot = dict(timestamp=now, session=self.session, mode=self.mode, ready=self.ready,
                         degraded=self.degraded, links=links, total_power_w=total,
                         energy_j=self.meter.joules, covered_seconds=self.meter.covered_seconds,
-                        events=self.events[-10:], model='logical_links_v1.0',
+                        events=self.event_history[-10:], model='logical_links_v1.0',
                         active_links=len(self.links.active()))
         tmp = self.output / 'state.tmp'
         tmp.write_text(json.dumps(snapshot), encoding='utf-8')

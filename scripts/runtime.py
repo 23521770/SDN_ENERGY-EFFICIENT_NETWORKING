@@ -35,7 +35,12 @@ def preflight():
 
 def start_controller(output, mode):
     output.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, SDN_MODE=mode, SDN_RESULTS_DIR=str(output.resolve()), PYTHONPATH=str(ROOT))
+    env = dict(
+    os.environ,
+    SDN_MODE=mode,
+    SDN_RESULTS_DIR=str(output.resolve()),
+    PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", "")
+)
     log = (output / 'controller.log').open('w', encoding='utf-8')
     process = subprocess.Popen([sys.executable, '-m', 'ryu.cmd.manager', '--observe-links',
                                 '--ofp-tcp-listen-port', '6653', 'controller/energy_routing.py'],

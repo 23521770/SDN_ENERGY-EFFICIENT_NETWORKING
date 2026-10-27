@@ -408,27 +408,51 @@ class EnergyRouting(DynamicRouting):
             self.low_samples = 0
         if not self.optimized:
             return
-        if peak > cfg.HIGH_UTIL_THRESHOLD:
-            # Try existing active links first. Wake only if peak is reduced,
-            # or it brings an overloaded assignment under the 80% limit.
-            candidate = plan(self.routes, demands, loads, active, self.links.links)
-            if candidate is None and peak > cfg.MAX_UTIL_AFTER_REROUTE:
-                candidate = plan(self.routes, demands, loads, active, self.links.links, capacity_limit=False)
-            wake = None
-            if not candidate or candidate['peak'] >= peak - 0.01:
-                for key, link in self.links.links.items():
-                    if link.state != 'SLEEP':
-                        continue
-                    trial = plan(self.routes, demands, loads, active | {key}, self.links.links)
-                    if trial is None and peak > cfg.MAX_UTIL_AFTER_REROUTE:
-                        trial = plan(self.routes, demands, loads, active | {key}, self.links.links, capacity_limit=False)
-                    if trial and trial['peak'] < peak - 0.01:
-                        candidate, wake = trial, key
-                        break
-            if candidate and candidate['peak'] < peak - 0.01:
-                if wake is not None and not self.change_link(wake, 'ACTIVE', emergency=True):
+        # A congested TCLink can drop packets before its forwarded-byte counter
+        # reaches 70%. Ingress FlowStats is therefore also used to estimate
+        # demand pressure along the CURRENT confirmed routes. Never fabricate
+        # traffic or alter the confirmed port readings published to the dashboard.
+        demand_loads = {}
+        for key, path in self.routes.items():
+            demand = demands[key]
+            for a, b in zip(path, path[1:]):
+                demand_loads[a, b] = demand_loads.get((a, b), 0.0) + demand
+        demand_peak = max(demand_loads.values(), default=0.0)
+        pressure = max(peak, demand_peak)
+        # Reconcile measured throughput with ingress offered demand so the
+        # path planner does not mistake upstream packet loss for spare capacity.
+        planning_loads = dict(loads)
+        for edge_direction, demand in demand_loads.items():
+            planning_loads[edge_direction] = max(
+                planning_loads.get(edge_direction, 0.0), demand)
+
+        if pressure > cfg.HIGH_UTIL_THRESHOLD:
+            # Compare capacity-first assignments. In the old policy, minimizing
+            # watts first could reject a useful WAKE even under congestion.
+            current = plan(self.routes, demands, planning_loads, active,
+                           self.links.links, capacity_limit=False)
+            if current is None:
+                return
+            candidate, wake = current, None
+            for key, link in self.links.links.items():
+                if link.state != 'SLEEP':
+                    continue
+                trial = plan(self.routes, demands, planning_loads, active | {key},
+                             self.links.links, capacity_limit=False)
+                if trial is not None and trial['peak'] < candidate['peak'] - 0.01:
+                    candidate, wake = trial, key
+            # Wake ONLY if adding the link really improves predicted peak load;
+            # keep the existing confirmed port transition and safe migration.
+            if wake is not None:
+                if not self.change_link(wake, 'ACTIVE', emergency=True):
                     return
                 for key, path in candidate['paths'].items():
+                    if not self.migrate(key, path, 'CAPACITY_REROUTE'):
+                        return
+                self.low_samples = 0
+                return
+            if current['peak'] < pressure - 0.01:
+                for key, path in current['paths'].items():
                     if not self.migrate(key, path, 'CAPACITY_REROUTE'):
                         return
                 self.low_samples = 0
@@ -497,3 +521,4 @@ class EnergyRouting(DynamicRouting):
                     self.logger.exception('Control round failed: %s', exc)
                     self.publish({}, valid=False)
             hub.sleep(max(0.1, cfg.MONITOR_INTERVAL - (time.monotonic() - started)))
+

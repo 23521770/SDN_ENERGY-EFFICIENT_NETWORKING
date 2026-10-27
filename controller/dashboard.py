@@ -1,7 +1,9 @@
-"""Dashboard for confirmed state.json telemetry. No synthetic sleep states."""
+"""Dashboard showing confirmed SDN link SLEEP/WAKE states from state.json."""
 import os
 from pathlib import Path
+
 from flask import Flask, jsonify, render_template_string
+
 if __package__:
     from .dashboard_data import read_state
 else:
@@ -18,59 +20,122 @@ def stats():
 
 
 HTML_TEMPLATE = """
-<!doctype html><html lang="vi"><meta charset="utf-8">
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SDN Energy-Aware v1.0</title>
+<title>SDN — SLEEP / WAKE</title>
 <style>
-body{font:16px system-ui;background:#f3f6fa;color:#16304b;margin:32px auto;padding:0 20px;max-width:1100px}
-h1{font-size:28px}section{background:white;border-radius:12px;padding:22px;margin:18px 0}
-.metrics{display:flex;gap:35px;flex-wrap:wrap}.value{font-size:28px;font-weight:650}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #dde4ec}
-#status{padding:12px;background:#e5edf5}.bad{color:#a12222}small{color:#52657a}canvas{width:100%;height:260px}
-li{margin:8px 0} .legend{display:flex;gap:20px;flex-wrap:wrap}
-</style><h1>SDN Energy-Aware Routing & Link Sleeping</h1>
-<p id="status">Đang chờ controller…</p>
-<section><div class="metrics"><div>Công suất mô hình<div id="power" class="value">—</div></div>
-<div>Năng lượng đã tích phân<div id="energy" class="value">—</div></div>
-<div>Link Active<div id="active" class="value">—</div></div></div>
-<p><small>Mô hình giả lập trên 4 link logic: ACTIVE = 2 + utilization (W); SLEEP = 0.2 W.
-Không phải số đo điện phần cứng. Năng lượng chỉ cộng các khoảng có dữ liệu hợp lệ.</small></p></section>
-<section><table><thead><tr><th>Link</th><th>Trạng thái xác nhận</th><th>Mbps</th><th>Tải</th><th>W</th></tr></thead><tbody id="links"></tbody></table></section>
-<section><h2>Lưu lượng theo mẫu controller</h2><div class="legend" id="legend"></div><canvas id="chart" width="1000" height="260"></canvas></section>
-<section><h2>Sự kiện gần nhất</h2><ul id="events"></ul></section>
+ body{font:16px system-ui,sans-serif;background:#f3f6fa;color:#16304b;max-width:800px;margin:30px auto;padding:0 16px}
+ h1{font-size:25px}section{background:white;border-radius:12px;padding:20px;margin-top:16px}
+ #status{padding:12px;background:#e5edf5;border-radius:8px}
+ #status.warning{color:#a12222;background:#fce9e9}
+ svg{width:100%;height:auto;display:block}
+ .node{fill:#174b82}.node-text{fill:white;text-anchor:middle;font-size:15px;font-weight:600}
+ .host{fill:#52657a;font-size:14px;text-anchor:middle}
+ .edge{stroke-width:7;stroke-linecap:round}
+ .link-label{font-size:12px;fill:#334155;text-anchor:middle}
+ .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+ .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+ #events{padding-left:20px}#events li{margin:8px 0}
+</style>
+</head>
+<body>
+<h1>SDN Energy-Aware — Cơ chế SLEEP / WAKE</h1>
+<p id="status">Đang chờ Controller...</p>
+<section>
+ <h2>Trạng thái liên kết thực tế</h2>
+ <svg viewBox="0 0 420 310" role="img" aria-label="Topology Diamond gồm 4 switch và 4 liên kết">
+  <g id="edges"></g>
+  <g>
+   <line x1="210" y1="35" x2="210" y2="55" stroke="#94a3b8" stroke-dasharray="3 3"/>
+   <line x1="58" y1="155" x2="91" y2="155" stroke="#94a3b8" stroke-dasharray="3 3"/>
+   <line x1="330" y1="155" x2="365" y2="155" stroke="#94a3b8" stroke-dasharray="3 3"/>
+   <line x1="210" y1="254" x2="210" y2="279" stroke="#94a3b8" stroke-dasharray="3 3"/>
+   <text class="host" x="210" y="27">h1</text>
+   <text class="host" x="40" y="160">h2</text>
+   <text class="host" x="383" y="160">h3</text>
+   <text class="host" x="210" y="296">h4</text>
+  </g>
+  <g>
+   <rect class="node" x="185" y="55" width="50" height="38" rx="8"/>
+   <rect class="node" x="91" y="136" width="50" height="38" rx="8"/>
+   <rect class="node" x="279" y="136" width="50" height="38" rx="8"/>
+   <rect class="node" x="185" y="216" width="50" height="38" rx="8"/>
+   <text class="node-text" x="210" y="80">s1</text>
+   <text class="node-text" x="116" y="161">s2</text>
+   <text class="node-text" x="304" y="161">s3</text>
+   <text class="node-text" x="210" y="241">s4</text>
+  </g>
+ </svg>
+ <div class="legend">
+  <span><span class="dot" style="background:#15976b"></span>ACTIVE</span>
+  <span><span class="dot" style="background:#e05252"></span>SLEEP</span>
+  <span><span class="dot" style="background:#94a3b8"></span>Chưa xác nhận / DOWN</span>
+ </div>
+ <p id="count">Đang chờ dữ liệu...</p>
+</section>
+<section>
+ <h2>Sự kiện SLEEP / WAKE</h2>
+ <ul id="events"><li>Chưa có sự kiện xác nhận.</li></ul>
+</section>
 <script>
-const colors=['#1266b5','#bf5b14','#7c3fb0','#008372'];
-let history=[],session=null,lastTime=null;
-const number=(v,unit='')=>v==null?'—':Number(v).toFixed(2)+unit;
-function graph(){
- const c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
- ctx.fillStyle='#52657a';[0,50,100].forEach(v=>{const y=235-v*2;ctx.fillText(v+' Mbps',0,y);ctx.strokeStyle='#dce4ed';ctx.beginPath();ctx.moveTo(75,y);ctx.lineTo(990,y);ctx.stroke();});
- for(let j=0;j<4;j++){ctx.strokeStyle=colors[j];ctx.beginPath();let pen=false;
- history.forEach((r,i)=>{const v=r[j];if(v==null){pen=false;return;}const x=75+i*915/Math.max(history.length-1,1),y=235-Math.min(v,110)*2;if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;});ctx.stroke();}
+const NS='http://www.w3.org/2000/svg';
+const nodes={s1:[210,74],s2:[116,155],s3:[304,155],s4:[210,235]};
+const links=[['s1','s2'],['s1','s3'],['s2','s4'],['s3','s4']];
+function drawLinks(data){
+ const layer=document.getElementById('edges');
+ layer.replaceChildren();
+ const byId=new Map((data||[]).map(l=>[l.id,l]));
+ for(const [a,b] of links){
+  const record=byId.get(a+'-'+b);
+  const state=record ? record.status : 'UNKNOWN';
+  const color=state==='ACTIVE'?'#15976b':state==='SLEEP'?'#e05252':'#94a3b8';
+  const line=document.createElementNS(NS,'line');
+  line.setAttribute('x1',nodes[a][0]);line.setAttribute('y1',nodes[a][1]);
+  line.setAttribute('x2',nodes[b][0]);line.setAttribute('y2',nodes[b][1]);
+  line.setAttribute('stroke',color);line.setAttribute('class','edge');
+  if(state==='SLEEP') line.setAttribute('stroke-dasharray','9 8');
+  const title=document.createElementNS(NS,'title');
+  title.textContent=a+'–'+b+': '+(record?state:'Chưa có dữ liệu');
+  line.appendChild(title);layer.appendChild(line);
+ }
+}
+function clearView(message){
+ document.getElementById('status').textContent=message;
+ document.getElementById('status').className='warning';
+ drawLinks([]);
+ document.getElementById('count').textContent='Không có trạng thái link được xác nhận.';
+ document.getElementById('events').replaceChildren();
 }
 async function refresh(){
  try{
- const response=await fetch('/api/stats');if(!response.ok)throw Error('HTTP '+response.status);
- const d=await response.json(),status=document.getElementById('status');
- status.textContent=d.stale?'Mất dữ liệu hoặc dữ liệu quá hạn; không suy đoán trạng thái link.':
- `${d.mode} | ${d.ready?'Sẵn sàng':'Đang khôi phục'}${d.degraded?' | Có lỗi điều khiển':''} | Mẫu cách đây ${d.age_seconds}s | Thời gian tích phân ${number(d.covered_seconds,' s')}`;
- status.className=d.stale||d.degraded?'bad':'';
- document.getElementById('power').textContent=number(d.total_power_w,' W');
- document.getElementById('energy').textContent=number(d.energy_j,' J');
- document.getElementById('active').textContent=d.stale?'—':d.active_links+' / 4';
- const tbody=document.getElementById('links');tbody.replaceChildren();
- (d.links||[]).forEach(l=>{const tr=document.createElement('tr');[l.id,l.status,number(l.mbps),number(l.utilization==null?null:l.utilization*100,'%'),number(l.power_w)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tbody.appendChild(tr);});
- const ul=document.getElementById('events');ul.replaceChildren();
- (d.events||[]).slice().reverse().forEach(e=>{const li=document.createElement('li');li.textContent=new Date(e.timestamp*1000).toLocaleTimeString()+' '+e.reason+' '+(e.link?e.link.join('–'):'')+(e.new_path?' '+(e.old_path||[]).join('→')+' → '+e.new_path.join('→'):'');ul.appendChild(li);});
- if(d.stale){history=[];lastTime=null;graph();return;}
- if(session!==d.session){history=[];session=d.session;lastTime=null;}
- if(lastTime!==d.timestamp){history.push(d.links.map(l=>l.mbps));history=history.slice(-60);lastTime=d.timestamp;graph();}
- const legend=document.getElementById('legend');legend.replaceChildren();d.links.forEach((l,i)=>{const span=document.createElement('span');span.textContent=l.id;span.style.color=colors[i];legend.appendChild(span);});
- }catch(e){document.getElementById('status').textContent='Không kết nối được dashboard: '+e.message;
- ['power','energy','active'].forEach(id=>document.getElementById(id).textContent='—');document.getElementById('links').replaceChildren();history=[];graph();}
+  const response=await fetch('/api/stats',{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.stale){clearView('Dữ liệu Controller không có hoặc đã quá hạn; không suy đoán trạng thái link.');return;}
+  const status=document.getElementById('status');
+  status.textContent=(data.mode||'SDN')+' | '+(data.ready?'Controller sẵn sàng':'Controller chưa sẵn sàng')+
+    (data.degraded?' | Có lỗi điều khiển':'');
+  status.className=data.degraded||!data.ready?'warning':'';
+  drawLinks(data.links);
+  document.getElementById('count').textContent='Liên kết ACTIVE: '+data.active_links+' / 4';
+  const ul=document.getElementById('events');ul.replaceChildren();
+  const events=(data.events||[]).filter(e=>e.reason==='SLEEP'||e.reason==='WAKE').slice(-10).reverse();
+  if(!events.length){const li=document.createElement('li');li.textContent='Chưa có sự kiện SLEEP / WAKE.';ul.appendChild(li);}
+  for(const e of events){
+   const li=document.createElement('li');
+   const name=Array.isArray(e.link)?e.link.map(n=>'s'+n).join('–'):'Link không xác định';
+   li.textContent=new Date(e.timestamp*1000).toLocaleTimeString('vi-VN')+' — '+e.reason+' — '+name;
+   ul.appendChild(li);
+  }
+ }catch(error){clearView('Không kết nối được Dashboard: '+error.message);}
 }
 refresh();setInterval(refresh,2000);
-</script></html>
+</script>
+</body>
+</html>
 """
 
 
@@ -81,3 +146,4 @@ def index():
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=5000, debug=False)
+

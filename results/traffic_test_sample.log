@@ -1,0 +1,23 @@
+SDN Energy-Aware Routing - iperf3 Traffic Test
+Source: h1 (10.0.0.1)
+Destination: h4 (10.0.0.4)
+Protocol: UDP
+
+[LOW]
+target_mbps=10
+duration_seconds=10
+receiver_mbps=9.938
+lost_packets=0
+packets=8632
+lost_percent=0.00%
+execution_status=ok
+
+[HIGH]
+target_mbps=75
+duration_seconds=10
+receiver_mbps=46.812
+lost_packets=23123
+packets=64737
+lost_percent=35.72%
+execution_status=ok
+

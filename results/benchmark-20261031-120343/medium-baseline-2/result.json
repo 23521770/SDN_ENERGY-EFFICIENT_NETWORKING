@@ -1,0 +1,21 @@
+{
+  "id": "medium-baseline-2",
+  "scenario": "medium",
+  "mode": "baseline",
+  "repeat": 2,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793425007.9161046,
+  "end": 1793425188.5641804,
+  "throughput_mbps": 39.995230874014865,
+  "udp_loss_percent": 0.0,
+  "rtt_mean_ms": 21.424,
+  "ping_loss_percent": 0.0,
+  "energy_j": 1589.2746453070224,
+  "energy_observed_j": 1589.2746453070224,
+  "energy_coverage": 1.0,
+  "active_links_mean": 4.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

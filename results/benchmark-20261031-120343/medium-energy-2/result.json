@@ -1,0 +1,21 @@
+{
+  "id": "medium-energy-2",
+  "scenario": "medium",
+  "mode": "energy",
+  "repeat": 2,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793425247.668161,
+  "end": 1793425428.3546638,
+  "throughput_mbps": 39.994956882786525,
+  "udp_loss_percent": 0.0,
+  "rtt_mean_ms": 21.306,
+  "ping_loss_percent": 0.0,
+  "energy_j": 1264.3888074884735,
+  "energy_observed_j": 1264.3888074884735,
+  "energy_coverage": 1.0,
+  "active_links_mean": 3.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

@@ -1,0 +1,21 @@
+{
+  "id": "step-energy-3",
+  "scenario": "step",
+  "mode": "energy",
+  "repeat": 3,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793428654.54814,
+  "end": 1793428836.7837062,
+  "throughput_mbps": 22.250249481655526,
+  "udp_loss_percent": 29.613507131157203,
+  "rtt_mean_ms": 27.203,
+  "ping_loss_percent": 30.4009,
+  "energy_j": 1211.4485726767714,
+  "energy_observed_j": 1211.4485726767714,
+  "energy_coverage": 1.0,
+  "active_links_mean": 3.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

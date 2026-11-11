@@ -1,0 +1,21 @@
+{
+  "id": "high-baseline-3",
+  "scenario": "high",
+  "mode": "baseline",
+  "repeat": 3,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793426943.6510074,
+  "end": 1793427124.547667,
+  "throughput_mbps": 46.72504909552685,
+  "udp_loss_percent": 37.60783795518471,
+  "rtt_mean_ms": 246.211,
+  "ping_loss_percent": 91.8671,
+  "energy_j": 1615.751730784838,
+  "energy_observed_j": 1615.751730784838,
+  "energy_coverage": 1.0,
+  "active_links_mean": 4.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

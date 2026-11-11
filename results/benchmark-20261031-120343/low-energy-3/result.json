@@ -1,0 +1,21 @@
+{
+  "id": "low-energy-3",
+  "scenario": "low",
+  "mode": "energy",
+  "repeat": 3,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793424282.5547042,
+  "end": 1793424463.2112036,
+  "throughput_mbps": 9.998806940917756,
+  "udp_loss_percent": 0.0,
+  "rtt_mean_ms": 21.102,
+  "ping_loss_percent": 0.0,
+  "energy_j": 1156.1083456715348,
+  "energy_observed_j": 1156.1083456715348,
+  "energy_coverage": 1.0,
+  "active_links_mean": 3.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

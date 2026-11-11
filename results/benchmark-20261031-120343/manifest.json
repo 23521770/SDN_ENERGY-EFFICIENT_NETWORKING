@@ -1,0 +1,152 @@
+{
+  "trials": [
+    {
+      "id": "low-baseline-1",
+      "scenario": "low",
+      "mode": "baseline",
+      "repeat": 1
+    },
+    {
+      "id": "low-energy-1",
+      "scenario": "low",
+      "mode": "energy",
+      "repeat": 1
+    },
+    {
+      "id": "low-baseline-2",
+      "scenario": "low",
+      "mode": "baseline",
+      "repeat": 2
+    },
+    {
+      "id": "low-energy-2",
+      "scenario": "low",
+      "mode": "energy",
+      "repeat": 2
+    },
+    {
+      "id": "low-baseline-3",
+      "scenario": "low",
+      "mode": "baseline",
+      "repeat": 3
+    },
+    {
+      "id": "low-energy-3",
+      "scenario": "low",
+      "mode": "energy",
+      "repeat": 3
+    },
+    {
+      "id": "medium-baseline-1",
+      "scenario": "medium",
+      "mode": "baseline",
+      "repeat": 1
+    },
+    {
+      "id": "medium-energy-1",
+      "scenario": "medium",
+      "mode": "energy",
+      "repeat": 1
+    },
+    {
+      "id": "medium-baseline-2",
+      "scenario": "medium",
+      "mode": "baseline",
+      "repeat": 2
+    },
+    {
+      "id": "medium-energy-2",
+      "scenario": "medium",
+      "mode": "energy",
+      "repeat": 2
+    },
+    {
+      "id": "medium-baseline-3",
+      "scenario": "medium",
+      "mode": "baseline",
+      "repeat": 3
+    },
+    {
+      "id": "medium-energy-3",
+      "scenario": "medium",
+      "mode": "energy",
+      "repeat": 3
+    },
+    {
+      "id": "high-baseline-1",
+      "scenario": "high",
+      "mode": "baseline",
+      "repeat": 1
+    },
+    {
+      "id": "high-energy-1",
+      "scenario": "high",
+      "mode": "energy",
+      "repeat": 1
+    },
+    {
+      "id": "high-baseline-2",
+      "scenario": "high",
+      "mode": "baseline",
+      "repeat": 2
+    },
+    {
+      "id": "high-energy-2",
+      "scenario": "high",
+      "mode": "energy",
+      "repeat": 2
+    },
+    {
+      "id": "high-baseline-3",
+      "scenario": "high",
+      "mode": "baseline",
+      "repeat": 3
+    },
+    {
+      "id": "high-energy-3",
+      "scenario": "high",
+      "mode": "energy",
+      "repeat": 3
+    },
+    {
+      "id": "step-baseline-1",
+      "scenario": "step",
+      "mode": "baseline",
+      "repeat": 1
+    },
+    {
+      "id": "step-energy-1",
+      "scenario": "step",
+      "mode": "energy",
+      "repeat": 1
+    },
+    {
+      "id": "step-baseline-2",
+      "scenario": "step",
+      "mode": "baseline",
+      "repeat": 2
+    },
+    {
+      "id": "step-energy-2",
+      "scenario": "step",
+      "mode": "energy",
+      "repeat": 2
+    },
+    {
+      "id": "step-baseline-3",
+      "scenario": "step",
+      "mode": "baseline",
+      "repeat": 3
+    },
+    {
+      "id": "step-energy-3",
+      "scenario": "step",
+      "mode": "energy",
+      "repeat": 3
+    }
+  ],
+  "duration": 180,
+  "warmup": 45,
+  "capacity_mbps": 100.0,
+  "spec": "1.0"
+}

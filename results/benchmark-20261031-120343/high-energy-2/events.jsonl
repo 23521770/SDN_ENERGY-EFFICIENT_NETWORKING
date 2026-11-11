@@ -1,0 +1,22 @@
+{"timestamp": 1793426646.5469863, "reason": "WAKE", "link": [1, 2], "emergency": true}
+{"timestamp": 1793426646.6340706, "reason": "WAKE", "link": [1, 3], "emergency": true}
+{"timestamp": 1793426646.7215452, "reason": "WAKE", "link": [2, 4], "emergency": true}
+{"timestamp": 1793426646.8101335, "reason": "WAKE", "link": [3, 4], "emergency": true}
+{"timestamp": 1793426646.8103, "reason": "READY", "mode": "energy"}
+{"timestamp": 1793426653.0631897, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:01", "destination_mac": "00:00:00:00:00:02", "old_path": [], "new_path": [1, 2]}
+{"timestamp": 1793426653.0846, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:02", "destination_mac": "00:00:00:00:00:01", "old_path": [], "new_path": [2, 1]}
+{"timestamp": 1793426653.1196685, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:01", "destination_mac": "00:00:00:00:00:03", "old_path": [], "new_path": [1, 3]}
+{"timestamp": 1793426653.141119, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:03", "destination_mac": "00:00:00:00:00:01", "old_path": [], "new_path": [3, 1]}
+{"timestamp": 1793426653.1877127, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:01", "destination_mac": "00:00:00:00:00:04", "old_path": [], "new_path": [1, 2, 4]}
+{"timestamp": 1793426653.2211967, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:04", "destination_mac": "00:00:00:00:00:01", "old_path": [], "new_path": [4, 2, 1]}
+{"timestamp": 1793426653.2925797, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:02", "destination_mac": "00:00:00:00:00:03", "old_path": [], "new_path": [2, 1, 3]}
+{"timestamp": 1793426653.3261893, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:03", "destination_mac": "00:00:00:00:00:02", "old_path": [], "new_path": [3, 1, 2]}
+{"timestamp": 1793426653.374183, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:02", "destination_mac": "00:00:00:00:00:04", "old_path": [], "new_path": [2, 4]}
+{"timestamp": 1793426653.396072, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:04", "destination_mac": "00:00:00:00:00:02", "old_path": [], "new_path": [4, 2]}
+{"timestamp": 1793426653.466667, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:03", "destination_mac": "00:00:00:00:00:04", "old_path": [], "new_path": [3, 4]}
+{"timestamp": 1793426653.4888296, "reason": "NEW_ROUTE", "source_mac": "00:00:00:00:00:04", "destination_mac": "00:00:00:00:00:03", "old_path": [], "new_path": [4, 3]}
+{"timestamp": 1793426681.5578809, "reason": "LOW_CONSOLIDATION", "source_mac": "00:00:00:00:00:01", "destination_mac": "00:00:00:00:00:03", "old_path": [1, 3], "new_path": [1, 2, 4, 3]}
+{"timestamp": 1793426681.6023796, "reason": "LOW_CONSOLIDATION", "source_mac": "00:00:00:00:00:02", "destination_mac": "00:00:00:00:00:03", "old_path": [2, 1, 3], "new_path": [2, 4, 3]}
+{"timestamp": 1793426681.646654, "reason": "LOW_CONSOLIDATION", "source_mac": "00:00:00:00:00:03", "destination_mac": "00:00:00:00:00:01", "old_path": [3, 1], "new_path": [3, 4, 2, 1]}
+{"timestamp": 1793426681.69053, "reason": "LOW_CONSOLIDATION", "source_mac": "00:00:00:00:00:03", "destination_mac": "00:00:00:00:00:02", "old_path": [3, 1, 2], "new_path": [3, 4, 2]}
+{"timestamp": 1793426681.7550635, "reason": "SLEEP", "link": [1, 3], "emergency": false}

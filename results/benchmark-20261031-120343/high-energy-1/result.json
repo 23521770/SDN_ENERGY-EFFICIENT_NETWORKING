@@ -1,0 +1,21 @@
+{
+  "id": "high-energy-1",
+  "scenario": "high",
+  "mode": "energy",
+  "repeat": 1,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793426212.9820652,
+  "end": 1793426393.8840985,
+  "throughput_mbps": 46.76168647856291,
+  "udp_loss_percent": 37.55642907462753,
+  "rtt_mean_ms": 245.444,
+  "ping_loss_percent": 93.6927,
+  "energy_j": 1290.3097672934766,
+  "energy_observed_j": 1290.3097672934766,
+  "energy_coverage": 1.0,
+  "active_links_mean": 3.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

@@ -1,0 +1,61 @@
+PING 10.0.0.4 (10.0.0.4) 56(84) bytes of data.
+64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=22.0 ms
+64 bytes from 10.0.0.4: icmp_seq=2 ttl=64 time=21.3 ms
+64 bytes from 10.0.0.4: icmp_seq=3 ttl=64 time=21.9 ms
+64 bytes from 10.0.0.4: icmp_seq=4 ttl=64 time=29.0 ms
+64 bytes from 10.0.0.4: icmp_seq=5 ttl=64 time=152 ms
+64 bytes from 10.0.0.4: icmp_seq=30 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=36 ttl=64 time=261 ms
+64 bytes from 10.0.0.4: icmp_seq=37 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=38 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=45 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=59 ttl=64 time=258 ms
+64 bytes from 10.0.0.4: icmp_seq=61 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=88 ttl=64 time=263 ms
+64 bytes from 10.0.0.4: icmp_seq=115 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=145 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=173 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=196 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=222 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=256 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=288 ttl=64 time=263 ms
+64 bytes from 10.0.0.4: icmp_seq=291 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=308 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=316 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=326 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=328 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=342 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=373 ttl=64 time=265 ms
+64 bytes from 10.0.0.4: icmp_seq=384 ttl=64 time=262 ms
+64 bytes from 10.0.0.4: icmp_seq=399 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=429 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=445 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=459 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=476 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=478 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=501 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=502 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=504 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=536 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=539 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=650 ttl=64 time=269 ms
+64 bytes from 10.0.0.4: icmp_seq=662 ttl=64 time=263 ms
+64 bytes from 10.0.0.4: icmp_seq=670 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=715 ttl=64 time=269 ms
+64 bytes from 10.0.0.4: icmp_seq=724 ttl=64 time=269 ms
+64 bytes from 10.0.0.4: icmp_seq=731 ttl=64 time=268 ms
+64 bytes from 10.0.0.4: icmp_seq=734 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=736 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=752 ttl=64 time=267 ms
+64 bytes from 10.0.0.4: icmp_seq=762 ttl=64 time=266 ms
+64 bytes from 10.0.0.4: icmp_seq=779 ttl=64 time=268 ms
+64 bytes from 10.0.0.4: icmp_seq=806 ttl=64 time=264 ms
+64 bytes from 10.0.0.4: icmp_seq=844 ttl=64 time=273 ms
+64 bytes from 10.0.0.4: icmp_seq=855 ttl=64 time=269 ms
+64 bytes from 10.0.0.4: icmp_seq=856 ttl=64 time=272 ms
+64 bytes from 10.0.0.4: icmp_seq=859 ttl=64 time=271 ms
+64 bytes from 10.0.0.4: icmp_seq=872 ttl=64 time=134 ms
+
+--- 10.0.0.4 ping statistics ---
+872 packets transmitted, 56 received, 93.578% packet loss, time 180727ms
+rtt min/avg/max/mdev = 21.290/244.126/272.708/65.340 ms, pipe 2

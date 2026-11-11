@@ -1,0 +1,21 @@
+{
+  "id": "step-baseline-3",
+  "scenario": "step",
+  "mode": "baseline",
+  "repeat": 3,
+  "status": "ok",
+  "duration_s": 180,
+  "start": 1793428409.1711287,
+  "end": 1793428591.4041722,
+  "throughput_mbps": 22.282863083420455,
+  "udp_loss_percent": 29.509742555906907,
+  "rtt_mean_ms": 27.247,
+  "ping_loss_percent": 30.4009,
+  "energy_j": 1539.5826829319776,
+  "energy_observed_j": 1539.5826829319776,
+  "energy_coverage": 1.0,
+  "active_links_mean": 4.0,
+  "sleep_count": 0,
+  "wake_count": 0,
+  "final_ping_loss_percent": 0.0
+}

@@ -7,7 +7,7 @@ from mininet.link import TCLink
 from mininet.cli import CLI
 from mininet.log import setLogLevel, info
 from scripts.auto_host_discovery import discover_hosts
-from controller.config import LINK_CAPACITY_MBPS, DIAMOND_LINKS, OPENFLOW_PORT
+from controller.config import LINK_CAPACITY_MBPS, DIAMOND_LINKS, OPENFLOW_PORT, SWITCH_IDS
 
 
 def build_network():
@@ -26,26 +26,26 @@ def build_network():
         port=OPENFLOW_PORT
     )
 
-    # 4 OpenFlow switches
+    # Configured OpenFlow switches
     switches = {}
 
-    for i in range(1, 5):
+    for i in SWITCH_IDS:
         switches[i] = net.addSwitch(
             f's{i}',
             protocols='OpenFlow13'
         )
 
-    # 4 hosts
+    # One host per switch
     hosts = {}
 
-    for i in range(1, 5):
+    for i in SWITCH_IDS:
         hosts[i] = net.addHost(
             f'h{i}',
             ip=f'10.0.0.{i}/24'
         )
 
     # Gắn host vào switch
-    for i in range(1, 5):
+    for i in SWITCH_IDS:
         net.addLink(hosts[i], switches[i], port1=0, port2=1)
 
     # Topology dạng diamond, có 2 đường thay thế

@@ -24,9 +24,9 @@ PROTECT_HOST_PORTS = True
 PROTECT_CONTROL_PORTS = True
 REQUIRE_ALTERNATE_PATH = True
 
-SWITCH_IDS = (1, 2, 3, 4)
+SWITCH_IDS = tuple(range(1, 11))
 # source switch, destination switch, source port, destination port
-DIAMOND_LINKS = ((1, 2, 2, 2), (1, 3, 3, 2), (2, 4, 3, 2), (3, 4, 3, 3))
+DIAMOND_LINKS = ((1, 2, 2, 2), (2, 3, 3, 2), (1, 4, 3, 2), (2, 5, 4, 2), (3, 6, 3, 2), (4, 5, 3, 3), (5, 6, 4, 3), (4, 7, 4, 2), (5, 8, 5, 2), (5, 9, 6, 2), (6, 10, 4, 2), (7, 8, 3, 3), (8, 9, 4, 3), (9, 10, 4, 3))
 OPENFLOW_PORT = 6653
 REPLY_TIMEOUT = 4
 STALE_AFTER = 15
